@@ -9,9 +9,6 @@ import java.util.Scanner;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/*
-find the 3 most common ids
- */
 public class Day1 {
 
     List<Integer> input = new ArrayList<>();
@@ -40,8 +37,12 @@ public class Day1 {
         }
         List<Map.Entry<Integer, Integer>> entryList = map.entrySet().stream().sorted(Map.Entry.comparingByValue())
                                                          .collect(Collectors.toList());
-        int result = entryList.getLast().getKey() * entryList.get(entryList.size() - 2).getKey()
+
+        int part1 = entryList.getLast().getKey() * entryList.get(entryList.size() - 2).getKey()
                      * entryList.get(entryList.size() - 3).getKey();
-        System.out.println(result);
+        int part2 = entryList.get(0).getKey() * entryList.get(1).getKey()
+                * entryList.get(2).getKey();
+        System.out.println("Multiplication of most occuring: " + part1);
+        System.out.println("Multiplication of least occuring: " + part2);
     }
 }
