@@ -15,20 +15,38 @@ class Day2Test {
     }
 
     @Test
-    void AOCExampleTest1() {
+    void calculateProgramDistance() {
         String test = "roygbv";
-        assertEquals(11, day2.solution(test.toCharArray()));
+        assertEquals(11, day2.stepCounter(test.toCharArray()));
+
+        test = "vbgyor";
+        assertEquals(30, day2.stepCounter(test.toCharArray()));
+
+        test = "vvvvvv";
+        assertEquals(35, day2.stepCounter(test.toCharArray()));
     }
 
     @Test
-    void AOCExampleTest2() {
-        String test = "vbgyor";
-        assertEquals(30, day2.solution(test.toCharArray()));
+    void rearrangeProgramForLongestDistance() {
+        String test = "rybryb";
+        assertEquals("rrbbyy", String.valueOf(day2.sortForLongestDistance(test.toCharArray())));
+
+        test = "vrvbvg";
+        assertEquals("rvvvbg", String.valueOf(day2.sortForLongestDistance(test.toCharArray())));
+
+        test = "groovyyoyo";
+        assertEquals("rvgyyyoooo", String.valueOf(day2.sortForLongestDistance(test.toCharArray())));
     }
 
     @Test
-    void AOCExampleTest3() {
-        String test = "vvvvvv";
-        assertEquals(35, day2.solution(test.toCharArray()));
+    void calculateProgramLongestDistance() {
+        String test = "rybryb";
+        assertEquals(32, day2.stepCounter(day2.sortForLongestDistance(test.toCharArray())));
+
+        test = "vrvbvg";
+        assertEquals(33, day2.stepCounter(day2.sortForLongestDistance(test.toCharArray())));
+
+        test = "groovyyoyo";
+        assertEquals(55, day2.stepCounter(day2.sortForLongestDistance(test.toCharArray())));
     }
 }
