@@ -1,0 +1,23 @@
+L&D Notes:
+
+---General---
+- working with grid traversal, 2D arrays
+- keep best practise by boxing, checking valid bounds
+- good practise to skip current loop via continue
+- Arrays.deepToString(points) - good for creating an ID instead of using another loop to populate hashmap
+- sets and hashmaps!
+- comparators
+
+---Maths---
+- working with coordinates
+- geometry
+- vectors
+- rotations
+- transformation - confusing when inverting coordinates
+    int rotatedDx = direction * dy;
+    int rotatedDy = direction * -dx;
+
+---Other---
+Algorithmic thinking, still struggle to break down questions
+Duplicate prevention techniques
+Time and space complexity
