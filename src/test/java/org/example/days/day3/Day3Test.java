@@ -24,7 +24,7 @@ public class Day3Test {
                 "#...#";
 
         String[] matrix = day3.generateMatrix(map);
-        int squaresCount = day3.countSquares(matrix);
+        int squaresCount = day3.countAlignedAndRotatedSquares(matrix);
 
         assertEquals(1, squaresCount);
     }
@@ -38,9 +38,9 @@ public class Day3Test {
                         "#####";
 
         String[] matrix = day3.generateMatrix(map);
-        int squaresCount = day3.countSquares(matrix);
+        int squaresCount = day3.countAlignedAndRotatedSquares(matrix);
 
-        assertEquals(30, squaresCount);
+        assertEquals(50, squaresCount);
     }
 
     @Test
@@ -53,9 +53,9 @@ public class Day3Test {
                 "#.#.#";
 
         String[] matrix = day3.generateMatrix(map);
-        int squaresCount = day3.countSquares(matrix);
+        int squaresCount = day3.countAlignedAndRotatedSquares(matrix);
 
-        assertEquals(5, squaresCount);
+        assertEquals(6, squaresCount);
     }
 
     @Test
@@ -67,8 +67,55 @@ public class Day3Test {
                 "...#";
 
         String[] matrix = day3.generateMatrix(map);
-        int squaresCount = day3.countSquares(matrix);
+        int squaresCount = day3.countAlignedAndRotatedSquares(matrix);
 
         assertEquals(0, squaresCount);
+    }
+
+    @Test
+    void rotatedSquareTest() {
+        String map =
+                        "..#..\n" +
+                        ".....\n" +
+                        "#...#\n" +
+                        ".....\n" +
+                        "..#..";
+
+        String[] matrix = day3.generateMatrix(map);
+        int squaresCount = day3.countAlignedAndRotatedSquares(matrix);
+
+        assertEquals(1, squaresCount);
+    }
+
+    @Test
+    void rotatedSquareAndAlignedTest() {
+        String map =
+                        "#..#..#\n" +
+                        ".......\n" +
+                        ".......\n" +
+                        "#..#..#\n" +
+                        ".......\n" +
+                        ".......\n" +
+                        "#..#..#";
+
+        String[] matrix = day3.generateMatrix(map);
+        int squaresCount = day3.countAlignedAndRotatedSquares(matrix);
+
+        assertEquals(6, squaresCount);
+    }
+
+    @Test
+    void rotatedSquaresAndAlignedTest() {
+        String map =
+                        "#.###\n" +
+                        ".##.#\n" +
+                        "##.##\n" +
+                        ".#.#.\n" +
+                        ".##.#";
+
+        String[] matrix = day3.generateMatrix(map);
+        int squaresCount = day3.countAlignedAndRotatedSquares(matrix);
+
+        assertEquals(5, squaresCount);
     }
 }
