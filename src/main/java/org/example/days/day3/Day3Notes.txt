@@ -2,7 +2,7 @@ L&D Notes:
 
 ---General---
 - working with grid traversal, 2D arrays
-- keep best practise by boxing, checking valid bounds
+- keep best practise by checking valid bounds
 - good practise to skip current loop via continue
 - Arrays.deepToString(points) - good for creating an ID instead of using another loop to populate hashmap
 - sets and hashmaps!
